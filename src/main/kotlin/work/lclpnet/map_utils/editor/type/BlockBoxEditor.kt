@@ -19,6 +19,7 @@ import net.minecraft.world.item.DyeColor
 import net.minecraft.world.level.Level
 import net.minecraft.world.phys.BlockHitResult
 import work.lclpnet.gaco.ds.BlockBox
+import work.lclpnet.kibu.core.util.DyeColorUtil
 import work.lclpnet.kibu.hook.HookRegistrar
 import work.lclpnet.kibu.hook.entity.PlayerInteractionHooks
 import work.lclpnet.kibu.translate.Translations
@@ -94,7 +95,7 @@ class BlockBoxEditor(
         pos2 = pos.immutable()
         sendPosChanged(key("set_pos2"), pos)
 
-        pos2Marker = updatePosMarker(pos, world, pos2Marker, DyeColor.RED.textureDiffuseColor)
+        pos2Marker = updatePosMarker(pos, world, pos2Marker, DyeColorUtil.getTextureDiffuseColor(DyeColor.RED))
 
         updateBox()
 
@@ -111,7 +112,7 @@ class BlockBoxEditor(
         pos1 = pos.immutable()
         sendPosChanged(key("set_pos1"), pos)
 
-        pos1Marker = updatePosMarker(pos, world, pos1Marker, DyeColor.BLUE.textureDiffuseColor)
+        pos1Marker = updatePosMarker(pos, world, pos1Marker, DyeColorUtil.getTextureDiffuseColor(DyeColor.BLUE))
 
         updateBox()
 
@@ -167,8 +168,8 @@ class BlockBoxEditor(
         pos1 = value.min()
         pos2 = value.max()
 
-        pos1Marker = updatePosMarker(value.min(), world, pos1Marker, DyeColor.BLUE.textureDiffuseColor)
-        pos2Marker = updatePosMarker(value.max(), world, pos2Marker, DyeColor.RED.textureDiffuseColor)
+        pos1Marker = updatePosMarker(value.min(), world, pos1Marker, DyeColorUtil.getTextureDiffuseColor(DyeColor.BLUE))
+        pos2Marker = updatePosMarker(value.max(), world, pos2Marker, DyeColorUtil.getTextureDiffuseColor(DyeColor.RED))
 
         updateBox()
     }

@@ -1,7 +1,7 @@
 package work.lclpnet.map_utils.dialog
 
 import net.minecraft.ChatFormatting.RED
-import net.minecraft.commands.Commands
+import net.minecraft.commands.CommandPermissionLevels
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.Tag
 import net.minecraft.resources.Identifier
@@ -27,7 +27,7 @@ class DialogHandler(
     }
 
     fun onCustomClick(player: ServerPlayer, id: Identifier, payload: Optional<Tag>) {
-        if (!Commands.LEVEL_GAMEMASTERS.check(player.permissions()) || player.gameMode().isSurvival) {
+        if (!CommandPermissionLevels.LEVEL_GAMEMASTERS.check(player.permissions()) || player.gameMode().isSurvival) {
             translations.translateText("missing_permission").withStyle(RED).sendTo(player)
             return
         }

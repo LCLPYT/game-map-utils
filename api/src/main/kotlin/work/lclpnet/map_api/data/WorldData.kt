@@ -21,7 +21,7 @@ class WorldData(
     @Synchronized
     operator fun get(propertyId: String): DataInstance<*>? = properties[propertyId]
 
-    fun <T> get(propertyId: String, data: Data<T>): T? {
+    fun <T : Any> get(propertyId: String, data: Data<T>): T? {
         val instance = get(propertyId) ?: return null
 
         if (instance.data != data) return null
@@ -74,7 +74,7 @@ class WorldData(
     fun properties(): Map<String, DataInstance<*>> = properties.toMap()
 
     @Synchronized
-    fun <T> entriesByRole(role: String?, data: Data<T>): List<Map.Entry<String, DataInstance<T>>> {
+    fun <T : Any> entriesByRole(role: String?, data: Data<T>): List<Map.Entry<String, DataInstance<T>>> {
         return properties
             .filter { it.value.data == data }
             .map {
@@ -85,7 +85,7 @@ class WorldData(
             .toList()
     }
 
-    fun <T> byRole(role: String?, data: Data<T>): List<DataInstance<T>> =
+    fun <T : Any> byRole(role: String?, data: Data<T>): List<DataInstance<T>> =
         entriesByRole(role, data).map { it.value }
 
     fun loadDefaults(schema: MapSchema) {
@@ -94,7 +94,7 @@ class WorldData(
         }
     }
 
-    private fun <D, T> loadDefault(propertyId: String, definition: DataDefinition<D, T>) {
+    private fun <D : Any, T> loadDefault(propertyId: String, definition: DataDefinition<D, T>) {
         when (definition) {
             is SingleDataDefinition<*> -> {
                 if (has(propertyId)) return

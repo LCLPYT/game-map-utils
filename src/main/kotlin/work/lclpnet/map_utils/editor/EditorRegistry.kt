@@ -7,7 +7,7 @@ import work.lclpnet.map_utils.editor.type.*
 
 typealias EditorFactory<T> = (args: SessionArgs, visualizer: Visualizer) -> DataEditor<T>
 
-private fun <T> pair(data: Data<T>, factory: EditorFactory<T>): Pair<Data<T>, EditorFactory<T>> =
+private fun <T : Any> pair(data: Data<T>, factory: EditorFactory<T>): Pair<Data<T>, EditorFactory<T>> =
     Pair(data, factory)
 
 private val DATA_EDITORS = mutableMapOf<Data<*>, EditorFactory<*>>(
@@ -20,7 +20,7 @@ private val DATA_EDITORS = mutableMapOf<Data<*>, EditorFactory<*>>(
     pair(BlockFaceData, ::BlockFaceEditor),
 )
 
-fun <T> createEditor(data: Data<T>, args: SessionArgs, visualizer: Visualizer): DataEditor<T> {
+fun <T : Any> createEditor(data: Data<T>, args: SessionArgs, visualizer: Visualizer): DataEditor<T> {
     val factory = DATA_EDITORS[data] ?: throw UnsupportedOperationException(
         "No editor is registered for data \"${data.id()}\""
     )

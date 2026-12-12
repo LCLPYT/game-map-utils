@@ -102,7 +102,7 @@ class SchemaLoader(val logger: Logger) {
         return parseSingleData(data, input).create(propertyId, name, role, optional)
     }
 
-    private fun <T> parseSingleData(data: Data<T>, json: JsonElement?): DataDefinitionFactory {
+    private fun <T : Any> parseSingleData(data: Data<T>, json: JsonElement?): DataDefinitionFactory {
         val default = if (json == null) null else data.codec().decode(JsonOps.INSTANCE, json)
             .resultOrPartial { logger.error("Failed to parse default value: $it") }
             .map { it.first }
@@ -113,7 +113,7 @@ class SchemaLoader(val logger: Logger) {
         }
     }
 
-    private fun <T> parseListData(data: Data<T>, json: JsonElement?): DataDefinitionFactory {
+    private fun <T : Any> parseListData(data: Data<T>, json: JsonElement?): DataDefinitionFactory {
         val default = if (json == null) null else data.codec().listOf().decode(JsonOps.INSTANCE, json)
             .resultOrPartial { logger.error("Failed to parse list default items: $it") }
             .map { it.first }

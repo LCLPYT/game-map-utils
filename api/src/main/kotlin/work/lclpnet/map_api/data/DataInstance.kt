@@ -9,7 +9,7 @@ import work.lclpnet.map_api.visual.Visualizer
 import java.util.*
 import java.util.function.Function
 
-private fun <T> mapCodec(data: Data<T>): MapCodec<DataInstance<T>> = RecordCodecBuilder.mapCodec { instance ->
+private fun <T : Any> mapCodec(data: Data<T>): MapCodec<DataInstance<T>> = RecordCodecBuilder.mapCodec { instance ->
     instance.group(
         data.codec().fieldOf("value").forGetter { it.value },
         Codec.STRING.optionalFieldOf("role").forGetter { Optional.ofNullable(it.role) }
@@ -18,7 +18,7 @@ private fun <T> mapCodec(data: Data<T>): MapCodec<DataInstance<T>> = RecordCodec
     }
 }
 
-data class DataInstance<T>(
+data class DataInstance<T : Any>(
     val data: Data<T>,
     val value: T,
     val role: String?

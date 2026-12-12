@@ -70,11 +70,11 @@ class DataManager(val logger: Logger) {
         })
     }
 
-    fun <T> setData(world: ServerLevel, propertyId: String, data: Data<T>, value: T) {
+    fun <T : Any> setData(world: ServerLevel, propertyId: String, data: Data<T>, value: T) {
         setDataInstance(world, propertyId, DataInstance(data, value, null))
     }
 
-    fun <T> setDataInstance(world: ServerLevel, propertyId: String, dataInstance: DataInstance<T>) {
+    fun <T : Any> setDataInstance(world: ServerLevel, propertyId: String, dataInstance: DataInstance<T>) {
         getWorldData(world)[propertyId] = dataInstance
     }
 
@@ -84,7 +84,7 @@ class DataManager(val logger: Logger) {
 
     fun hasData(world: ServerLevel, propertyId: String) = getWorldData(world).has(propertyId)
 
-    fun <T> getDataInstance(world: ServerLevel, propertyId: String, data: Data<T>): DataInstance<T>? {
+    fun <T : Any> getDataInstance(world: ServerLevel, propertyId: String, data: Data<T>): DataInstance<T>? {
         val instance = getWorldData(world)[propertyId] ?: return null
 
         if (instance.data == data) {
@@ -96,7 +96,7 @@ class DataManager(val logger: Logger) {
     }
 
     @JvmOverloads
-    fun <T> getData(world: ServerLevel, propertyId: String, data: Data<T>, default: T? = null): T? {
+    fun <T : Any> getData(world: ServerLevel, propertyId: String, data: Data<T>, default: T? = null): T? {
         val instance = getDataInstance(world, propertyId, data) ?: return default
 
         return instance.value

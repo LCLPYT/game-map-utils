@@ -15,7 +15,7 @@ import work.lclpnet.map_api.data.DataInstance
 import work.lclpnet.map_api.data.DataManager
 import work.lclpnet.map_api.visual.Visualizer
 
-interface DataEditor<T> {
+interface DataEditor<T : Any> {
     val args: SessionArgs
     val visualizer: Visualizer
     val id: String

@@ -3,14 +3,14 @@ package work.lclpnet.map_api.schema
 import work.lclpnet.map_api.data.Data
 import work.lclpnet.map_api.data.DataInstance
 
-interface DataDefinition<D, T> {
+interface DataDefinition<D : Any, T> {
     val name: String
     val data: Data<D>
     val role: String?
     val optional: Boolean
 }
 
-class SingleDataDefinition<T>(
+class SingleDataDefinition<T : Any>(
     override val name: String,
     override val data: Data<T>,
     val default: T?,
@@ -25,7 +25,7 @@ class SingleDataDefinition<T>(
     }
 }
 
-class ListDataDefinition<T>(
+class ListDataDefinition<T : Any>(
     override val name: String,
     override val data: Data<T>,
     val default: List<T>?,

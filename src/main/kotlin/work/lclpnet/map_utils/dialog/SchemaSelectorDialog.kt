@@ -309,7 +309,7 @@ class SchemaSelectorDialog(
         handleEditProperty(player, propertyId, definition)
     }
 
-    private fun <T> handleEditProperty(
+    private fun <T : Any> handleEditProperty(
         player: ServerPlayer,
         propertyId: String,
         definition: DataDefinition<T, *>,

@@ -5,6 +5,7 @@ import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.item.DyeColor
 import net.minecraft.world.phys.Vec3
 import work.lclpnet.gaco.math.BlockFace
+import work.lclpnet.kibu.core.util.DyeColorUtil
 import work.lclpnet.kibu.translate.Translations
 import work.lclpnet.map_api.data.Data
 import work.lclpnet.map_api.util.getRandomHsvColor
@@ -31,7 +32,7 @@ object BlockFaceData : Data<BlockFace> {
     ): Removable {
         val color = if (propertyId != null) {
             getRandomHsvColor(Random(propertyId.hashCode().toLong()))
-        } else DyeColor.YELLOW.textureDiffuseColor
+        } else DyeColorUtil.getTextureDiffuseColor(DyeColor.YELLOW)
 
         val marker = visualizer.markBlockFace(value.pos, value.face, color)
 

@@ -23,6 +23,7 @@ import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.BlockHitResult
 import work.lclpnet.gaco.ds.PositionedBlockSet
+import work.lclpnet.kibu.core.util.DyeColorUtil
 import work.lclpnet.kibu.hook.HookRegistrar
 import work.lclpnet.kibu.hook.entity.PlayerInteractionHooks
 import work.lclpnet.kibu.hook.level.BlockModificationHooks
@@ -120,7 +121,7 @@ class PositionedBlockSetEditor(
         val state = world.getBlockState(pos)
         blocks[pos] = state
 
-        val marker = visualizer.markBlock(pos, state, DyeColor.LIGHT_BLUE.textureDiffuseColor)
+        val marker = visualizer.markBlock(pos, state, DyeColorUtil.getTextureDiffuseColor(DyeColor.LIGHT_BLUE))
         val prev = markers.put(pos, marker)
 
         if (prev != null) {
@@ -187,7 +188,7 @@ class PositionedBlockSetEditor(
 
         for ((pos, state) in value) {
             blocks[pos] = state
-            markers[pos] = visualizer.markBlock(pos, state, DyeColor.LIGHT_BLUE.textureDiffuseColor)
+            markers[pos] = visualizer.markBlock(pos, state, DyeColorUtil.getTextureDiffuseColor(DyeColor.LIGHT_BLUE))
         }
 
         placeBlocks()

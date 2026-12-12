@@ -6,7 +6,7 @@ import work.lclpnet.kibu.translate.Translations
 import work.lclpnet.map_api.visual.Removable
 import work.lclpnet.map_api.visual.Visualizer
 
-interface Data<T> {
+interface Data<T : Any> {
 
     fun id(): String
 

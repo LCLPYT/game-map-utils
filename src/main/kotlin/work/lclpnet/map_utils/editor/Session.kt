@@ -138,9 +138,9 @@ class Session(val args: SessionArgs, dynamicEntityManager: DynamicEntityManager,
         }
     }
 
-    fun <T> createEditor(data: Data<T>): DataEditor<T> = createEditor(data, args, playerVisualizer)
+    fun <T : Any> createEditor(data: Data<T>): DataEditor<T> = createEditor(data, args, playerVisualizer)
 
-    fun <T> createEditorFrom(dataInstance: DataInstance<T>, propertyId: String): DataEditor<T> {
+    fun <T : Any> createEditorFrom(dataInstance: DataInstance<T>, propertyId: String): DataEditor<T> {
         val editor = createEditor(dataInstance.data)
         editor.propertyId = propertyId
         editor.prevPropertyId = propertyId
