@@ -96,14 +96,14 @@ class MapManagerDialog(
 
         val filtered = applySearch(worldIds, search)
 
-        val (loaded, notLoaded) = filtered.partition {
+        val [loaded, notLoaded] = filtered.partition {
             server.getLevel(ResourceKey.create(Registries.DIMENSION, it.first)) != null
         }
 
         val buttons = mutableListOf<ActionButton>()
         val worldManager = KibuLevels.getInstance().getWorldManager(server)
 
-        for ((levelId, matches) in loaded) {
+        for ([levelId, matches] in loaded) {
             val level = server.getLevel(ResourceKey.create(Registries.DIMENSION, levelId))
 
             val nbt = CompoundTag()
@@ -145,7 +145,7 @@ class MapManagerDialog(
             )
         }
 
-        for ((worldId, matches) in notLoaded) {
+        for ([worldId, matches] in notLoaded) {
             val nbt = CompoundTag()
             nbt.putString("id", worldId.toString())
 
@@ -463,7 +463,7 @@ class MapManagerDialog(
     fun exportMap(worldDir: Path, worldId: Identifier) {
         if (!worldDir.isDirectory()) return
 
-        val outputFile = MAP_EXPORT_DIR.resolve(worldId.namespace).resolve("${worldId.path}.tar.xz")
+        val outputFile = MAP_EXPORT_DIR.resolve(worldId.namespace).resolve("${worldId.path}.tar.zstd")
 
         mapArchiver.createArchive(worldDir, outputFile)
     }

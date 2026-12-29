@@ -2,7 +2,7 @@ package work.lclpnet.map_utils.util
 
 import org.apache.commons.compress.archivers.tar.TarArchiveEntry
 import org.apache.commons.compress.archivers.tar.TarArchiveOutputStream
-import org.apache.commons.compress.compressors.xz.XZCompressorOutputStream
+import org.apache.commons.compress.compressors.zstandard.ZstdCompressorOutputStream
 import java.nio.file.*
 import java.nio.file.attribute.BasicFileAttributes
 import kotlin.io.path.createDirectories
@@ -15,11 +15,13 @@ class MapArchiver(private val excludeGlobs: Set<String> = emptySet()) {
         outputFile.parent.createDirectories()
 
         outputFile.outputStream().use { fos ->
-            XZCompressorOutputStream(fos).use { xzOut ->
-                TarArchiveOutputStream(xzOut).use { tarOut ->
-                    writeTarEntries(inputDir, tarOut)
+            ZstdCompressorOutputStream.builder()
+                .setLevel(9).setOutputStream(fos)
+                .get().use { zstdOut ->
+                    TarArchiveOutputStream(zstdOut).use { tarOut ->
+                        writeTarEntries(inputDir, tarOut)
+                    }
                 }
-            }
         }
     }
 
@@ -29,13 +31,15 @@ class MapArchiver(private val excludeGlobs: Set<String> = emptySet()) {
     ) {
         val matchers = excludeGlobs.map { FileSystems.getDefault().getPathMatcher("glob:$it") }
 
+        val tarRoot = inputDir.parent
+
         Files.walkFileTree(inputDir, object : SimpleFileVisitor<Path>() {
             override fun visitFile(file: Path, attrs: BasicFileAttributes): FileVisitResult {
                 if (matchers.any { it.matches(inputDir.relativize(file)) }) {
                     return FileVisitResult.CONTINUE
                 }
 
-                val entry = TarArchiveEntry(file.toFile(), inputDir.relativize(file).toString())
+                val entry = TarArchiveEntry(file.toFile(), tarRoot.relativize(file).toString())
                 tarOut.putArchiveEntry(entry)
 
                 file.inputStream().use { it.copyTo(tarOut) }
@@ -50,11 +54,9 @@ class MapArchiver(private val excludeGlobs: Set<String> = emptySet()) {
                     return FileVisitResult.SKIP_SUBTREE
                 }
 
-                if (dir != inputDir) {
-                    val entry = TarArchiveEntry(dir.toFile(), inputDir.relativize(dir).toString() + "/")
-                    tarOut.putArchiveEntry(entry)
-                    tarOut.closeArchiveEntry()
-                }
+                val entry = TarArchiveEntry(dir.toFile(), tarRoot.relativize(dir).toString() + "/")
+                tarOut.putArchiveEntry(entry)
+                tarOut.closeArchiveEntry()
 
                 return FileVisitResult.CONTINUE
             }

@@ -73,6 +73,9 @@ allprojects {
 
         implementation(libs.json)
         include(libs.json)
+
+        implementation(libs.zstd.jni)
+        include(libs.zstd.jni)
     }
 
     configureSubstitutions(processResources, substitutions(it))

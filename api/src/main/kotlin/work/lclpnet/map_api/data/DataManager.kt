@@ -119,7 +119,7 @@ class DataManager(val logger: Logger) {
             if (err != null) {
                 logger.error("Failed to load map data of world ${key.identifier()}", err)
             } else {
-                world.server?.execute {
+                world.server.execute {
                     MapDataLoadedCallback.HOOK.invoker().onMapDataLoaded(world, data)
                 }
             }
